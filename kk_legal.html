@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KK Legal Services — Traffic Ticket Solutions | Cambridge & Brampton, ON</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#080C14;
+  --navy:#0B1628;
+  --navy2:#122038;
+  --red:#C0392B;
+  --red2:#E74C3C;
+  --white:#FFFFFF;
+  --off:#F8F6F2;
+  --light:#F0EDE8;
+  --ink:#1A1A1A;
+  --ink2:#3D3D3D;
+  --muted:#747474;
+  --border:#E0DDD8;
+  --gold:#C9A84C;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--ink);line-height:1.6;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;background:rgba(8,12,20,0.97);backdrop-filter:blur(12px);}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);font-weight:700;letter-spacing:0.02em;}
+.nav-logo span{color:var(--red2);}
+.nav-tag{font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:rgba(255,255,255,0.3);font-weight:500;margin-left:4px;padding-left:14px;border-left:1px solid rgba(255,255,255,0.15);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:12px;color:rgba(255,255,255,0.55);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--red2);}
+.nav-cta{background:var(--red);color:#fff;padding:11px 26px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:background 0.2s;}
+.nav-cta:hover{background:var(--red2);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all 0.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(8,12,20,0.99);border-bottom:1px solid rgba(255,255,255,0.06);padding:24px 24px 32px;flex-direction:column;z-index:199;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:14px 0;font-size:15px;color:rgba(255,255,255,0.7);text-decoration:none;font-weight:500;border-bottom:1px solid rgba(255,255,255,0.07);}
+.mobile-menu .mob-cta{margin-top:20px;background:var(--red);color:#fff;padding:16px;text-align:center;border-bottom:none;letter-spacing:0.08em;text-transform:uppercase;font-size:13px;font-weight:600;}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--navy);display:grid;grid-template-columns:1.1fr 0.9fr;padding-top:70px;overflow:hidden;position:relative;}
+.hero-left{padding:90px 60px 80px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.hero-left::after{content:'';position:absolute;right:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(192,57,43,0.3),transparent);}
+.hero-kicker{display:flex;align-items:center;gap:10px;margin-bottom:28px;}
+.hero-kicker-dot{width:6px;height:6px;background:var(--red2);border-radius:50%;}
+.hero-kicker span{font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:var(--red2);font-weight:600;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,72px);color:#fff;line-height:1.06;font-weight:700;margin-bottom:24px;}
+.hero h1 em{font-style:italic;color:var(--red2);}
+.hero-sub{font-size:16px;color:rgba(255,255,255,0.48);line-height:1.8;max-width:460px;font-weight:300;margin-bottom:48px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px;}
+.btn-red{background:var(--red);color:#fff;padding:17px 40px;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;display:inline-block;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-red:hover{background:var(--red2);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:rgba(255,255,255,0.7);border:1.5px solid rgba(255,255,255,0.2);padding:17px 40px;font-size:13px;font-weight:500;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;display:inline-block;}
+.btn-outline:hover{border-color:var(--red2);color:var(--red2);}
+.hero-proof{display:flex;gap:0;padding-top:40px;border-top:1px solid rgba(255,255,255,0.07);}
+.hp{flex:1;padding-right:32px;border-right:1px solid rgba(255,255,255,0.07);margin-right:32px;}
+.hp:last-child{border-right:none;margin-right:0;}
+.hp-num{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--red2);font-weight:700;line-height:1;}
+.hp-label{font-size:11px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;margin-top:5px;font-weight:500;}
+
+/* HERO RIGHT */
+.hero-right{background:rgba(255,255,255,0.02);display:flex;flex-direction:column;justify-content:center;padding:60px 56px;gap:20px;position:relative;}
+.hero-right::before{content:'';position:absolute;top:15%;left:15%;right:15%;bottom:15%;border:1px solid rgba(192,57,43,0.08);pointer-events:none;}
+.review-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:32px;transition:border-color 0.2s;}
+.review-card:hover{border-color:rgba(192,57,43,0.25);}
+.rc-stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:14px;}
+.rc-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:rgba(255,255,255,0.78);line-height:1.6;margin-bottom:16px;}
+.rc-author{font-size:12px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;font-weight:500;}
+.rating-badge{background:var(--red);padding:24px 28px;display:flex;align-items:center;gap:16px;}
+.rb-num{font-family:'Cormorant Garamond',serif;font-size:52px;color:#fff;font-weight:700;line-height:1;}
+.rb-right{}
+.rb-stars{color:var(--gold);font-size:18px;letter-spacing:2px;margin-bottom:4px;}
+.rb-label{font-size:11px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.1em;font-weight:500;}
+
+/* TICKER */
+.ticker{background:var(--red);padding:13px 0;overflow:hidden;white-space:nowrap;}
+.ticker-track{display:inline-flex;animation:tick 28s linear infinite;}
+.ticker-item{display:inline-flex;align-items:center;gap:14px;padding:0 28px;font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:rgba(255,255,255,0.85);font-weight:600;}
+.ticker-sep{color:rgba(255,255,255,0.35);font-size:7px;}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* URGENCY STRIP */
+.urgency{background:var(--off);padding:72px 60px;text-align:center;}
+.urgency h2{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,40px);color:var(--navy);font-weight:700;margin-bottom:16px;line-height:1.2;}
+.urgency h2 em{font-style:italic;color:var(--red);}
+.urgency p{font-size:15px;color:var(--muted);max-width:580px;margin:0 auto 36px;line-height:1.8;font-weight:300;}
+.consequences{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:40px;}
+.con-item{padding:20px 36px;border-right:1px solid var(--border);text-align:center;}
+.con-item:last-child{border-right:none;}
+.con-icon{font-size:24px;margin-bottom:8px;}
+.con-label{font-size:13px;color:var(--ink2);font-weight:500;}
+.con-sub{font-size:12px;color:var(--muted);font-weight:300;margin-top:3px;}
+
+/* SERVICES */
+.services{background:var(--white);padding:100px 60px;}
+.sec-head{margin-bottom:60px;}
+.sec-label{font-size:11px;text-transform:uppercase;letter-spacing:0.16em;color:var(--red);font-weight:600;margin-bottom:14px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,44px);color:var(--navy);line-height:1.2;font-weight:700;}
+.sec-title em{font-style:italic;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);}
+.svc{background:var(--white);padding:40px 32px;position:relative;overflow:hidden;transition:background 0.3s;}
+.svc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.svc:hover{background:var(--off);}
+.svc:hover::after{transform:scaleX(1);}
+.svc-icon{font-size:28px;margin-bottom:18px;}
+.svc h3{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--navy);font-weight:700;margin-bottom:12px;line-height:1.3;}
+.svc p{font-size:14px;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:20px;}
+.svc-link{font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--red);font-weight:600;text-decoration:none;}
+
+/* WHY */
+.why{background:var(--navy);padding:100px 60px;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.why-left .sec-label{color:var(--red2);}
+.why-left .sec-title{color:#fff;}
+.why-left p{font-size:15px;color:rgba(255,255,255,0.45);line-height:1.85;font-weight:300;margin:20px 0 40px;}
+.reasons{display:flex;flex-direction:column;gap:0;}
+.reason{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.reason:first-child{padding-top:0;}
+.reason:last-child{border-bottom:none;}
+.reason-icon{width:40px;height:40px;background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.reason h4{font-size:15px;font-weight:600;color:#fff;margin-bottom:5px;}
+.reason p{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.65;font-weight:300;}
+.reviews-stack{display:flex;flex-direction:column;gap:14px;}
+.rs-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:28px 28px;transition:border-color 0.2s;}
+.rs-card:hover{border-color:rgba(192,57,43,0.3);}
+.rs-stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:10px;}
+.rs-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:rgba(255,255,255,0.75);line-height:1.6;margin-bottom:12px;}
+.rs-author{font-size:11px;color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:0.1em;font-weight:500;}
+.total-reviews{background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.2);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;}
+.tr-left{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--red2);font-weight:700;}
+.tr-right{font-size:12px;color:rgba(255,255,255,0.4);text-align:right;text-transform:uppercase;letter-spacing:0.08em;font-weight:500;line-height:1.6;}
+
+/* LOCATIONS */
+.locations{background:var(--light);padding:80px 60px;}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);margin-top:48px;}
+.loc-card{background:var(--white);padding:36px 32px;display:flex;gap:20px;align-items:flex-start;transition:background 0.2s;}
+.loc-card:hover{background:var(--off);}
+.loc-icon{font-size:24px;flex-shrink:0;margin-top:2px;}
+.loc-card h4{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--navy);font-weight:700;margin-bottom:6px;}
+.loc-card p{font-size:13px;color:var(--muted);font-weight:300;line-height:1.6;}
+.loc-card address{font-style:normal;font-size:13px;color:var(--ink2);font-weight:400;margin-top:8px;}
+
+/* PROCESS */
+.process{background:var(--white);padding:100px 60px;}
+.process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);margin-top:60px;}
+.p-step{background:var(--white);padding:36px 28px;}
+.p-num{font-family:'Cormorant Garamond',serif;font-size:56px;color:var(--red);opacity:0.1;font-weight:700;line-height:1;margin-bottom:16px;}
+.p-bar{width:28px;height:2px;background:var(--red);margin-bottom:18px;}
+.p-step h4{font-size:15px;font-weight:600;color:var(--navy);margin-bottom:10px;}
+.p-step p{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300;}
+
+/* CONTACT */
+.contact{background:var(--black);padding:100px 60px;}
+.contact-wrap{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:80px;}
+.contact-left .sec-label{color:var(--red2);}
+.contact-left .sec-title{color:#fff;margin-bottom:20px;}
+.contact-left p{font-size:15px;color:rgba(255,255,255,0.4);line-height:1.8;font-weight:300;margin-bottom:44px;}
+.c-details{display:flex;flex-direction:column;gap:18px;}
+.c-row{display:flex;gap:14px;align-items:center;}
+.c-ico{width:42px;height:42px;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.c-txt span{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.25);font-weight:600;}
+.c-txt strong{display:block;font-size:14px;color:rgba(255,255,255,0.8);font-weight:400;margin-top:2px;}
+.contact-form{display:flex;flex-direction:column;gap:13px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.fg{display:flex;flex-direction:column;gap:7px;}
+.fg label{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.25);font-weight:600;}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);padding:13px 16px;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;font-weight:300;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red2);}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,0.15);}
+.fg select option{background:var(--black);}
+.fg textarea{resize:vertical;min-height:100px;}
+.form-submit{background:var(--red);color:#fff;padding:17px;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.12em;text-transform:uppercase;transition:background 0.2s;margin-top:4px;}
+.form-submit:hover{background:var(--red2);}
+
+/* FOOTER */
+footer{background:#040810;padding:32px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,0.05);}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:17px;color:rgba(255,255,255,0.35);}
+.footer-logo span{color:var(--red2);}
+.footer-mid{font-size:11px;color:rgba(255,255,255,0.18);text-align:center;}
+.footer-credit{font-size:11px;color:rgba(255,255,255,0.18);}
+.footer-credit a{color:rgba(255,255,255,0.28);text-decoration:none;transition:color 0.2s;}
+.footer-credit a:hover{color:var(--red2);}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:0 24px;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .hero{grid-template-columns:1fr;}
+  .hero-left{padding:80px 24px 48px;}
+  .hero-right{padding:40px 24px 48px;}
+  .hero-right::before{display:none;}
+  .hero-proof{flex-wrap:wrap;gap:24px;}
+  .hp{flex:0 0 calc(50% - 12px);border-right:none;margin-right:0;padding-right:0;}
+  .why-grid,.contact-wrap,.loc-grid{grid-template-columns:1fr;gap:48px;}
+  .services-grid,.process-row{grid-template-columns:1fr 1fr;}
+  section,.services,.why,.process,.contact,.urgency,.locations{padding:70px 24px;}
+  footer{padding:28px 24px;flex-direction:column;text-align:center;}
+  .consequences{gap:0;}
+  .con-item{flex:0 0 50%;border-right:none;border-bottom:1px solid var(--border);}
+  .con-item:nth-child(odd){border-right:1px solid var(--border);}
+}
+@media(max-width:600px){
+  .services-grid,.process-row{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .hero h1{font-size:38px;}
+  .hero-actions{flex-direction:column;}
+  .hero-actions a{text-align:center;}
+  .con-item{flex:0 0 100%;border-right:none !important;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <span class="nav-logo">KK <span>Legal</span></span>
+    <span class="nav-tag">Traffic Ticket Solutions</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why KK</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Consultation</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#why" onclick="closeMobile()">Why KK Legal</a>
+  <a href="#locations" onclick="closeMobile()">Locations</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#contact" class="mob-cta" onclick="closeMobile()">Free Consultation</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-kicker">
+      <div class="hero-kicker-dot"></div>
+      <span>Cambridge & Brampton — LSO Licensed</span>
+    </div>
+    <h1>Don't Pay<br/>That Ticket.<br/><em>Fight It.</em></h1>
+    <p class="hero-sub">KK Legal Services has helped hundreds of Ontario drivers protect their licence, their record, and their insurance rates. One call could save you thousands.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-red">Get a Free Consultation</a>
+      <a href="tel:6478873006" class="btn-outline">📞 (647) 887-3006</a>
+    </div>
+    <div class="hero-proof">
+      <div class="hp">
+        <div class="hp-num">4.8★</div>
+        <div class="hp-label">Google Rating</div>
+      </div>
+      <div class="hp">
+        <div class="hp-num">69+</div>
+        <div class="hp-label">Verified Reviews</div>
+      </div>
+      <div class="hp">
+        <div class="hp-num">2</div>
+        <div class="hp-label">Ontario Locations</div>
+      </div>
+      <div class="hp">
+        <div class="hp-num">Free</div>
+        <div class="hp-label">Consultation</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="rating-badge">
+      <div class="rb-num">4.8</div>
+      <div class="rb-right">
+        <div class="rb-stars">★★★★★</div>
+        <div class="rb-label">69 Google Reviews<br/>Cambridge & Brampton</div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"Great experience and genuine price. Highly recommend for any type of ticket."</p>
+      <div class="rc-author">Verified Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"I really appreciated the clear communication and attention to detail throughout the whole process."</p>
+      <div class="rc-author">Verified Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"I highly recommend her for any type of ticket that you might have received. Professional and knowledgeable."</p>
+      <div class="rc-author">Verified Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Speeding Tickets</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Stunt Driving</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Careless Driving</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Distracted Driving</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Red Light & Stop Sign</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Driving Under Suspension</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Insurance Violations</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Bylaw Offences</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Speeding Tickets</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Stunt Driving</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Careless Driving</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Distracted Driving</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Red Light & Stop Sign</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Driving Under Suspension</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Insurance Violations</div>
+    <div class="ticker-item"><div class="ticker-sep">◆</div>Bylaw Offences</div>
+  </div>
+</div>
+
+<!-- URGENCY -->
+<section class="urgency">
+  <h2>That Ticket Costs More<br/>Than You <em>Think.</em></h2>
+  <p>Most people pay the fine and move on — without realizing the real cost hits months later. Here's what a single conviction can actually do to you.</p>
+  <div class="consequences reveal">
+    <div class="con-item">
+      <div class="con-icon">📈</div>
+      <div class="con-label">Insurance Increase</div>
+      <div class="con-sub">Up to 25% higher premiums for 3–5 years</div>
+    </div>
+    <div class="con-item">
+      <div class="con-icon">⚠️</div>
+      <div class="con-label">Demerit Points</div>
+      <div class="con-sub">Points that stay on your record</div>
+    </div>
+    <div class="con-item">
+      <div class="con-icon">🚫</div>
+      <div class="con-label">Licence Suspension</div>
+      <div class="con-sub">Especially for novice drivers</div>
+    </div>
+    <div class="con-item">
+      <div class="con-icon">💸</div>
+      <div class="con-label">Hidden Total Cost</div>
+      <div class="con-sub">A $200 ticket can cost thousands</div>
+    </div>
+  </div>
+  <a href="#contact" class="btn-red">Fight Your Ticket — Free Consultation</a>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-head reveal">
+    <p class="sec-label">What We Fight</p>
+    <h2 class="sec-title">Every Ticket.<br/><em>Every Charge.</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="svc reveal">
+      <div class="svc-icon">🚗</div>
+      <h3>Speeding Tickets</h3>
+      <p>From minor infractions to serious speed charges — we challenge the evidence and fight to keep your record clean.</p>
+      <a href="#contact" class="svc-link">Fight It →</a>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">⚡</div>
+      <h3>Stunt & Careless Driving</h3>
+      <p>Among the most serious traffic charges in Ontario. We build a strong defence to minimize or eliminate consequences.</p>
+      <a href="#contact" class="svc-link">Get Help →</a>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">📱</div>
+      <h3>Distracted Driving</h3>
+      <p>Cellphone and handheld device charges carry heavy fines and demerit points. Don't accept the conviction without a fight.</p>
+      <a href="#contact" class="svc-link">Fight It →</a>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">🛑</div>
+      <h3>Red Light & Stop Sign</h3>
+      <p>These charges are more defensible than people think. We review the evidence and challenge the charge on your behalf.</p>
+      <a href="#contact" class="svc-link">Fight It →</a>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">📋</div>
+      <h3>Licence & Insurance Matters</h3>
+      <p>Driving under suspension and insurance violations carry serious consequences. We provide experienced, focused representation.</p>
+      <a href="#contact" class="svc-link">Get Help →</a>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">⚖️</div>
+      <h3>All Other Traffic Offences</h3>
+      <p>If you received a ticket in Ontario, we can help. Contact us for a free consultation and we'll tell you exactly where you stand.</p>
+      <a href="#contact" class="svc-link">Contact Us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-grid">
+    <div class="why-left reveal">
+      <p class="sec-label">Why Choose KK Legal</p>
+      <h2 class="sec-title">69 Reviews.<br/><em>4.8 Stars.</em><br/>Results You Can Trust.</h2>
+      <p>KK Legal Services isn't a large faceless firm. You work directly with an experienced, LSO-licensed paralegal who is personally invested in your outcome.</p>
+      <div class="reasons">
+        <div class="reason">
+          <div class="reason-icon">🏛️</div>
+          <div>
+            <h4>LSO Licensed & Regulated</h4>
+            <p>Fully licensed by the Law Society of Ontario — held to the highest professional and ethical standards.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-icon">📍</div>
+          <div>
+            <h4>Two Ontario Locations</h4>
+            <p>Offices in Cambridge and Brampton — serving clients across the Greater Toronto and Waterloo Region areas.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-icon">💬</div>
+          <div>
+            <h4>Clear Communication, Always</h4>
+            <p>You'll always know where your case stands. No confusion, no runaround — just straight answers.</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-icon">👩‍⚖️</div>
+          <div>
+            <h4>Women-Owned Business</h4>
+            <p>Proudly women-owned and operated, bringing a client-first approach to every case we take on.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-stack reveal">
+      <div class="rs-card">
+        <div class="rs-stars">★★★★★</div>
+        <p class="rs-text">"Great experience and genuine price. Would highly recommend to anyone dealing with a ticket."</p>
+        <div class="rs-author">Verified Google Review</div>
+      </div>
+      <div class="rs-card">
+        <div class="rs-stars">★★★★★</div>
+        <p class="rs-text">"I really appreciated the clear communication and attention to detail. Made a stressful situation much easier."</p>
+        <div class="rs-author">Verified Google Review</div>
+      </div>
+      <div class="rs-card">
+        <div class="rs-stars">★★★★★</div>
+        <p class="rs-text">"I highly recommend her for any type of ticket. Professional, knowledgeable, and genuinely cares about the outcome."</p>
+        <div class="rs-author">Verified Google Review</div>
+      </div>
+      <div class="total-reviews">
+        <div class="tr-left">4.8 ★</div>
+        <div class="tr-right">Based on 69 Reviews<br/>Google · Cambridge & Brampton</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations" id="locations">
+  <div class="sec-head reveal">
+    <p class="sec-label">Our Offices</p>
+    <h2 class="sec-title">Two Locations.<br/><em>One Standard of Excellence.</em></h2>
+  </div>
+  <div class="loc-grid">
+    <div class="loc-card reveal">
+      <div class="loc-icon">📍</div>
+      <div>
+        <h4>Cambridge Office</h4>
+        <p>Serving Cambridge, Kitchener, Waterloo, Guelph and surrounding areas.</p>
+        <address>688 Hespeler Rd, Suite 2A.5<br/>Cambridge, ON N1R 8N7</address>
+      </div>
+    </div>
+    <div class="loc-card reveal">
+      <div class="loc-icon">📍</div>
+      <div>
+        <h4>Brampton Office</h4>
+        <p>Serving Brampton, Mississauga, Toronto and surrounding GTA areas.</p>
+        <address>7755 Torbram Rd, Unit 15<br/>Brampton, ON</address>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="sec-head reveal">
+    <p class="sec-label">How It Works</p>
+    <h2 class="sec-title">Simple Process.<br/><em>Serious Defence.</em></h2>
+  </div>
+  <div class="process-row">
+    <div class="p-step reveal">
+      <div class="p-num">01</div>
+      <div class="p-bar"></div>
+      <h4>Free Consultation</h4>
+      <p>Call or submit your ticket details. We review your charge and tell you honestly what your options are — no obligation.</p>
+    </div>
+    <div class="p-step reveal">
+      <div class="p-num">02</div>
+      <div class="p-bar"></div>
+      <h4>We Build Your Defence</h4>
+      <p>We review all evidence, identify weaknesses in the charge, and build the strongest possible case for you.</p>
+    </div>
+    <div class="p-step reveal">
+      <div class="p-num">03</div>
+      <div class="p-bar"></div>
+      <h4>We Go to Court</h4>
+      <p>You don't need to take time off work. We attend court on your behalf and represent your interests fully.</p>
+    </div>
+    <div class="p-step reveal">
+      <div class="p-num">04</div>
+      <div class="p-bar"></div>
+      <h4>Your Record Protected</h4>
+      <p>We fight for a dismissal, reduction, or the best possible outcome — keeping your licence and insurance intact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <p class="sec-label">Get in Touch</p>
+      <h2 class="sec-title">Got a Ticket?<br/><em>Let's Talk.</em></h2>
+      <p>Fill out the form and we'll get back to you within 24 hours. Or call us directly — we're ready to help.</p>
+      <div class="c-details">
+        <div class="c-row">
+          <div class="c-ico">📞</div>
+          <div class="c-txt">
+            <span>Phone</span>
+            <strong>(647) 887-3006</strong>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="c-ico">📍</div>
+          <div class="c-txt">
+            <span>Cambridge Office</span>
+            <strong>688 Hespeler Rd, Suite 2A.5, Cambridge, ON</strong>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="c-ico">📍</div>
+          <div class="c-txt">
+            <span>Brampton Office</span>
+            <strong>7755 Torbram Rd, Unit 15, Brampton, ON</strong>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="c-ico">🕐</div>
+          <div class="c-txt">
+            <span>Hours</span>
+            <strong>Mon–Fri: 9:00 AM – 5:00 PM</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="fg">
+          <label>First Name</label>
+          <input type="text" placeholder="Jane"/>
+        </div>
+        <div class="fg">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(647) 555-0100"/>
+      </div>
+      <div class="fg">
+        <label>Type of Ticket</label>
+        <select>
+          <option value="">Select ticket type...</option>
+          <option>Speeding Ticket</option>
+          <option>Stunt / Careless Driving</option>
+          <option>Distracted Driving</option>
+          <option>Red Light / Stop Sign</option>
+          <option>Driving Under Suspension</option>
+          <option>Insurance Violation</option>
+          <option>Other Traffic Offence</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Brief Description</label>
+        <textarea placeholder="Briefly describe your ticket or situation..."></textarea>
+      </div>
+      <button class="form-submit">Get My Free Consultation</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">KK <span>Legal</span> Services</div>
+  <div class="footer-mid">© 2025 KK Legal Services · Cambridge & Brampton, ON · Licensed by the Law Society of Ontario</div>
+  <div class="footer-credit">Created by <a href="mailto:NorthpointDigitalltd@gmail.com">North Point Digital</a></div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile(){
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+</script>
+</body>
+</html>
